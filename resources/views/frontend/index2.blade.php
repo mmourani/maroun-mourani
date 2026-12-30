@@ -364,7 +364,11 @@
                 </form>
             </div>
             <div class="col-md-4 map">
-                <iframe width="600" height="450" frameborder="0" style="border:0" src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJx_06TzNoXz4R1peycGYLoCk&key=AIzaSyAJX0kITZRzwsP0LGnVNblhVUCVuBmdF8g" allowfullscreen></iframe>
+                @if (config('services.google.maps_key'))
+                    <iframe width="600" height="450" frameborder="0" style="border:0" src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJx_06TzNoXz4R1peycGYLoCk&key={{ config('services.google.maps_key') }}" allowfullscreen></iframe>
+                @else
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=location&amp;query_place_id=ChIJx_06TzNoXz4R1peycGYLoCk" target="_blank" rel="noopener noreferrer">View location on Google Maps</a>
+                @endif
             </div>
             <div class="clearfix"></div>
         </div>
